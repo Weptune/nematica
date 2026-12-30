@@ -79,6 +79,11 @@ python -m nematica score examples/copies/linear_rest.py:LinearRest --quick
 No recordings are stored in this repository, and none are redistributed. Download them into `data/raw/`
 from their authors. The site and the documents carry summary numbers only.
 
+Local `data/derived/` contains generated analysis arrays and can be cleared when a run is finished;
+the scripts that produce them are in `scripts/`. `lab/node_modules/` can be restored with `npm ci`
+from `lab/`. Both directories are excluded from Git. The interactive simulation exports in
+`lab/public/data/` and `web/lab/data/` are local recording-derived data and are also excluded.
+
 | Recordings | Source |
 |---|---|
 | Worms poked one neuron at a time (Randi et al. 2023) | [osf.io/e2syt](https://osf.io/e2syt/), then `scripts/convert_pumpprobe.py` |

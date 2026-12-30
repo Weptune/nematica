@@ -98,7 +98,8 @@ is visual only: all copy stays plain and exact.
   goes live, so keep unfinished work on another branch.
 - Only files in git are published. `data/local.js`, `data/echo.js`, `data/brain.js`, `data/sim/` and
   `lab/data/` hold third-party recordings or positions and stay local, so `sim.html` and `lab/` work only
-  when served locally; they are not linked from the published navigation.
+  when served locally; they are not linked from the published navigation. The link from `sim.html` into
+  the Lab appears only when the Lab replay index is available on the same server.
 - The scene uses `data/wiring.js` (committed): the Kunert et al. 2014 wiring (BSD 3-Clause) with schematic,
   anatomy-only positions. Rebuild with `python -I scripts/export_site.py`.
 - `test/index.html` is the open test's static page (reference board, how to run it). When the site runs

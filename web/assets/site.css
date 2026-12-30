@@ -983,6 +983,7 @@ footer.foot .big { font-family: var(--serif); font-weight: 450; letter-spacing: 
   .arrival-scene, .arrival-kicker, .arrival h1, .arrival-lede, .arrival-actions, .arrival-bottom a span { animation: none; }
 }
 .sim-lab-link { display: inline-flex; align-items: center; gap: 18px; margin: 18px 0 24px; padding: 12px 16px; border: 1px solid rgba(181,239,206,.48); background: rgba(96,224,151,.08); color: #dbfbe8; text-decoration: none; transition: background .25s, transform .25s, border-color .25s; }
+.sim-lab-link[hidden] { display: none; }
 .sim-lab-link span:first-child { color: #9cdeb9; font: 700 9px var(--sans); letter-spacing: .12em; }
 .sim-lab-link strong { font: 500 20px var(--serif); }
 .sim-lab-link span:last-child { margin-left: 12px; font-size: 20px; }

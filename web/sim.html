@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/site.css?v=15">
+<link rel="stylesheet" href="assets/site.css?v=16">
 <link rel="stylesheet" href="assets/theme.css?v=5">
 </head>
 <body>
@@ -53,7 +53,7 @@
     <div class="intro">
       <h2 id="twin-h">A real worm and its model, in the same arena.</h2>
       <p>Left, a worm the model never saw, as recorded: its body, its path, and its brain. Right, a model worm in the same dish. <strong>Its brain senses copper only through the sensory neuron ASH, decides when to reverse, and steers its own body</strong>; only its body shapes are borrowed from real worms. Copper lines the edge of the dish and real worms avoid it.</p>
-      <a class="sim-lab-link" href="lab/index.html"><span>NEW / THREE-DIMENSIONAL RECORDING</span><strong>Enter the living brain</strong><span aria-hidden="true">↗</span></a>
+      <a class="sim-lab-link" href="lab/index.html" hidden><span>NEW / THREE-DIMENSIONAL RECORDING</span><strong>Enter the living brain</strong><span aria-hidden="true">↗</span></a>
     </div>
     <div class="twin" id="twin">
       <div class="twin-bar">
@@ -161,5 +161,10 @@
 <script src="assets/sim.js?v=3"></script>
 <script src="assets/swarm-live.js?v=3"></script>
 <script src="assets/site.js?v=3"></script>
+<script>
+  fetch('lab/data/index.json', { cache: 'no-store' })
+    .then(response => { if (response.ok) document.querySelector('.sim-lab-link').hidden = false; })
+    .catch(() => {});
+</script>
 </body>
 </html>

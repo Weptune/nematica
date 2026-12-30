@@ -4,12 +4,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { create } = require('../web/assets/swarm-engine.js');
 
-const source = fs.readFileSync(path.join(__dirname, '../web/data/sim/swarm-profiles.js'), 'utf8');
-const data = JSON.parse(source.split(' = ')[1].trim().slice(0, -1));
-const options = { profiles: data.profiles, radius: data.radius_mm, length: data.length_mm };
+const profilesPath = path.join(__dirname, '../web/data/sim/swarm-profiles.js');
+const hasProfiles = fs.existsSync(profilesPath);
+const source = hasProfiles ? fs.readFileSync(profilesPath, 'utf8') : null;
+const data = source ? JSON.parse(source.split(' = ')[1].trim().slice(0, -1)) : null;
+const options = data ? { profiles: data.profiles, radius: data.radius_mm, length: data.length_mm } : null;
+const requiresLocalProfiles = { skip: hasProfiles ? false : 'Export local swarm profiles to run this test' };
 const positions = run => run.agents.map(a => [a.x, a.y, a.reversing]);
 
-test('the same seed can be replayed and scrubbed backward exactly', () => {
+test('the same seed can be replayed and scrubbed backward exactly', requiresLocalProfiles, () => {
   const a = create({ ...options, seed: 7 });
   const first = positions(a.seek(800));
   a.seek(1200);
@@ -18,7 +21,7 @@ test('the same seed can be replayed and scrubbed backward exactly', () => {
   assert.notDeepEqual(positions(create({ ...options, seed: 8 }).seek(800)), first);
 });
 
-test('heads stay inside the declared outer tolerance across the run', () => {
+test('heads stay inside the declared outer tolerance across the run', requiresLocalProfiles, () => {
   const engine = create({ ...options, seed: 7 });
   let greatest = 0;
   for (let i = 0; i < 1600; i++) {
@@ -29,7 +32,7 @@ test('heads stay inside the declared outer tolerance across the run', () => {
   assert.equal(engine.snapshot().time, 960);
 });
 
-test('contact response changes the crowd rather than only the label', () => {
+test('contact response changes the crowd rather than only the label', requiresLocalProfiles, () => {
   const on = create({ ...options, seed: 7, interact: true }).seek(1600).summary;
   const off = create({ ...options, seed: 7, interact: false }).seek(1600).summary;
   assert.ok(on.contact < off.contact);
